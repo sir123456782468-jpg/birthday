@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wish Lock 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            direction: ltr;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .page.active {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .lock-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            color: #ec407a;
+        }
+
+        h1 {
+            color: #880e4f;
+            font-size: 26px;
+            margin: 10px 0;
+        }
+
+        .hbd-title {
+            color: #d81b60;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 5px 0;
+            line-height: 1.4;
+        }
+
+        .sub-title {
+            color: #e91e63;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            direction: rtl;
+        }
+
+        /* تنسيق خاص بالكلام الكتير في الصفحة الثالثة */
+        .wishes-container {
+            text-align: right;
+            direction: rtl;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        .wish-line {
+            color: #4a148c;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #f1f1f1;
+            padding-bottom: 8px;
+        }
+
+        .wish-line:last-child {
+            border-bottom: none;
+        }
+
+        p {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0 20px 0;
+        }
+
+        .input-label {
+            color: #d81b60;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f8bbd0;
+            border-radius: 25px;
+            background-color: #fff8fa;
+            text-align: center;
+            font-size: 16px;
+            color: #880e4f;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input[type="password"]:focus {
+            border-color: #ec407a;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #b0bec5;
+            margin-top: 5px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #c2185b;
+            transform: translateY(-2px);
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 15px 0;
+        }/* تجميل شريط التمرير للكلام */
+        .wishes-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .wishes-container::-webkit-scrollbar-thumb {
+            background-color: #e1bee7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة الأولى: صفحة القفل -->
+    <div id="lockPage" class="page active">
+        <div class="card">
+            <div class="lock-icon">🔒</div>
+            <h1>Birthday Wish Lock 💖🎂</h1>
+            <p>Unlock your special day, my love</p>
+            
+            <div class="input-label">❤️ Open your present</div>
+            <input type="password" id="passwordInput" placeholder="Enter the special password">
+            <div class="hint">hint: our date</div>
+
+            <button class="btn" onclick="checkPassword()">Let's Celebrate!</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الثانية: صفحة التهنئة الأولى (أغنية العسيلي) -->
+    <div id="hbdPage" class="page">
+        <div class="card">
+            <div class="hbd-title">Happy birthday<br>Ya Ro7y 💖🫂</div>
+            <div class="sub-title">حياتي احسن وانتي معايا ♥️</div>
+            
+            <audio id="audio1" class="audio-player" controls>
+                <source src="https://serv100.albumaty.com/2024/Albumaty.Com_mhmwd_alasyly_kl_snt_-_ealan_wady_dglt_llttwyr_alakary.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+
+            <button class="btn" onclick="goToNextPage()">Next 💖</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الثالثة والأخيرة: صفحة الكلام الكثير وأغنية عدوية -->
+    <div id="wishesPage" class="page">
+        <div class="card">
+            <div class="wishes-container">
+                <div class="wish-line">كل سنه وانتي طيبه يروحقلبي وربنا ما يبعدنا عن بعض ابدا ويقربنا لبعض 💗🫂</div>
+                <div class="wish-line">كل سنه وانتي منوراني ومنوره حياتي بوجودك يكل حياتي 💗🫂</div>
+                <div class="wish-line">كل سنه وانتي عيدي وكل سنه وانتي جمبي وكل سنه وانا سندك يكل ما ليا 💗🫂</div>
+                <div class="wish-line">كل سنه وانتي احلي واحدة شفتها ف حياتي يحب عمري 💗🫂</div>
+                <div class="wish-line">سنه ورا سنه بتعدي وانتي بتحلوي 🙈 يا اجمل ما رأت عيني يا نور عيني 💗🫂</div>
+                <div class="wish-line">ربنا يحفظك ليا يا كل ما ليا ويخليكي ليا يا نور عينيا وما يحرمني من وجودك لحظه 💗🫂</div>
+                <div class="wish-line">كبرتي اوي ينور عيني يا احلي من تم 17 سنه 💗🥺</div>
+                <div class="wish-line">كل سنه وحبنا يزيد اكتر وشغفنا يزيد اكتر ينور عيني ربنا ما يحرمني منك ابدا ولا يحرمك مني 💗🫂</div>
+                <div class="wish-line">في يوم عيد ميلادك حبيت اقولك انا بحبككككك اوي 💗</div>
+                <div class="wish-line">متعرفيش قد اي تعبت عشان اعملك ده بس عامله من كل قلبي 💗😘</div>
+                <div class="wish-line">ان شاء الله الاعياد الجايه مع بعض يا عيدي 💗</div>
+                <div class="wish-line">لو قعدت اوصف فيكي من هنا لبكره م هجيب 1٪ حتي من حبي فيكي💗🫂</div>
+                <div class="wish-line" style="text-align: center; font-size: 20px; font-weight: bold; color: #d81b60;">I Love yooooooou</div>
+                <div class="wish-line">كل سنه وانتي ماليه عيني يبت 😍</div>
+                <div class="wish-line">حقيقي لو قعدت اتكلم عنك من هنا لبكره م هزهق والله 💗</div>
+                <div class="wish-line">بس ممكن اختصر كل ده ف كلمه بحبك 💗</div>
+                <div class="wish-line" style="text-align: center; font-size: 18px; font-weight: bold; color: #d81b60;">Happy birthday My love 💗🫂😘</div>
+            </div>
+
+            <audio id="audio2" class="audio-player" controls>
+                <source src="https://serv100.albumaty.com/song2022/Albumaty.Com_mhmd_adwyt_ahly_wahdh.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+<script>
+        function checkPassword() {
+            var password = document.getElementById('passwordInput').value;
+            
+            if(password === "362008") { 
+                document.getElementById('lockPage').classList.remove('active');
+                document.getElementById('hbdPage').classList.add('active');
+                
+                var audio1 = document.getElementById('audio1');
+                audio1.currentTime = 8;
+                audio1.play().catch(function(e){ console.log(e); });
+            } else {
+                alert("الباسورد غلط يا صديقي، جرب تاني!");
+            }
+        }
+
+        function goToNextPage() {
+            // 1. إيقاف الأغنية الأولى (العسيلي)
+            var audio1 = document.getElementById('audio1');
+            audio1.pause();
+            
+            // 2. النقل للصفحة الثالثة
+            document.getElementById('hbdPage').classList.remove('active');
+            document.getElementById('wishesPage').classList.add('active');
+            
+            // 3. تشغيل الأغنية الثانية تلقائياً (محمد عدوية)
+            var audio2 = document.getElementById('audio2');
+            audio2.play().catch(function(e){ console.log(e); });
+        }
+    </script>
+
+</body>
+</html>
